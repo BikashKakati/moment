@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env src/server.js",
-    "dev": "node --env-file=.env src/server.js"
+    "dev": "node --env-file=.env src/server.js",
+    "worker:match": "node src/workers/matcher.worker.js",
+     "worker:delivery": "node src/workers/delivery.worker.js"
   },
   "keywords": [],
   "author": "",

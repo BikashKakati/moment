@@ -1,7 +1,9 @@
 import express from "express";
-import { sendLetter } from "../controllers/letter.controllers";
+import { sendLetter } from "../controllers/letter.controller.js";
 
-export const letterRoutes = express.Router();
+const router = express.Router();
 
-letterRoutes.post("/send-letter", sendLetter);
+router.post("/send-letter", sendLetter);
+
+export default router
 

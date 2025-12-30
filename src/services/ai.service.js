@@ -23,3 +23,22 @@ ${text}
 
   return JSON.parse(response.data.response);
 };
+
+
+export const checkHarmful = async (text) => {
+  const prompt = `
+Detect emotional harm, mockery, invalidation, sarcasm, cruelty.
+Return only: SAFE or HARMFUL
+
+Text:
+${text}
+`;
+
+  const response = await axios.post(OLLAMA_URL, {
+    model: "gemma:2b",
+    prompt,
+    stream: false
+  });
+
+  return response.data.response.trim();
+};

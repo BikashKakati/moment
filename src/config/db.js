@@ -7,7 +7,7 @@ export async function connectDB(connectionUri) {
     });
     console.log("successfully connected to mongodb");
   } catch (err) {
-    console.log("error connecting mongodb");
+    console.log("error connecting mongodb", err);
   }
 }
 

@@ -1,9 +1,11 @@
 import Letter from "../models/Letter.js";
-import { analyzeEmotion } from "../services/ai.services.js";
-import { pushToMatchQueue } from "../services/match.services.js";
+import { analyzeEmotion } from "../services/ai.service.js";
+import { pushToMatchQueue } from "../services/match.service.js";
 
 export const sendLetter = async (req, res) => {
   const { letter_text, user_id } = req.body;
+  console.log(letter_text);
+  console.log(user_id);
 
   const letter = await Letter.create({ user_id, letter_text });
 
